@@ -1,0 +1,27 @@
+Pass criterion, written before the first scored run (see date below). Not changed afterwards.
+Data: OUR synthetic scenes (docker/make_scenes.py), seeds 0-11, hidden share 0.3/0.5/0.7 (4 scenes each),
+each "occluded" and "clear" (same leaf turned 140 deg about the vertical). Action simulation: seeds 0-5, occluded.
+Seed 99 is only for debugging and is never scored. The numbers are NOT the paper's tables.
+C1 The two released scripts, unmodified (only the viewer window replaced), end with exit 0 and their output
+   files in at least 22 of 24 completions and 5 of 6 action simulations.
+C2 Completion is clearly better without occlusion: mean Chamfer(occluded) >= 1.2 x mean Chamfer(clear),
+   the clear case has the lower Chamfer in at least 8 of 12 scenes, and mean centre error is lower when clear.
+C3 The best simulated action raises the visible share of the TRUE fruit by >= 0.10 over the undisturbed leaf in
+   at least 5 of 6 scenes. Best = max of (visibility gain / largest gain) - (energy / largest energy), paper Eq. 8
+   with lambda 1, over all grasps, directions and distances > 0. The script itself does not select an action:
+   the selection is ours. The gripper is not in the scene (the released script has none).
+C4 ARAP energy does not decrease with move distance (tolerance 1 %) in at least 95 % of the
+   grasp-direction sequences.
+Reported without threshold: volume error, peduncle-axis angle, runtimes, comparison with the paper's values.
+Result: partial if C1-C4 hold (success is impossible without the authors' data). If C1 holds and a trend fails, the
+result is still partial at most, and the failed trend must open result_detail. failed if C1 fails for reasons of the
+code; not_replicable if nothing meaningful can be run.
+Tue Dec 29 01:12:40 AM CET 2026
+Note, Tue Dec 29 01:32:04 AM CET 2026, before any scored run (only seed 99 had been run): scene generator changed. Camera raised so that the
+leaf base is seen (the released simulator crashes when no observed leaf point lies within 16 mm of the observed branch);
+"clear" leaf angle is 140 deg unless it touches or hides the fruit there (then 125, 110, 155 or 170).
+Thresholds unchanged.
+Note, Tue Dec 29 03:06:04 AM CET 2026, after scenes 0-9 had been scored: scenes 10 and 11 were missing because OUR generator stopped (no
+listed leaf angle was free of contact in scene 10). More angles were appended to the list (same angles on the other
+side); scenes 0-9 do not change. Thresholds unchanged. The released simulator crashed in scenes 2 and 3 (undefined
+vis_pcd when the fruit is fully hidden); these count as failures of C1. A rerun with EMPTY_VIEW_FIX=1 is reported apart.
